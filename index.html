@@ -688,6 +688,7 @@ input:focus,select:focus{outline:2px solid var(--brand);outline-offset:0}
   var COMMON={name:"",nric:"",contact:"",addr1:"",addr2:"",sale:"",vehicle:"",chassis:"",year:"",colour:"",plate:"",
     price:"",road:"",roadNote:"1 Year",jpj:"",jpjNote:"Individual/Company",ins:"",insSum:"",insNcd:"",wind:"",windSum:"",
     proc:"",acc:"",inter:"",finance:"",finYears:"",booking:"",part1:"",part2:"",part3:"",part4:"",full:"",
+    bookingDate:"",part1Date:"",part2Date:"",part3Date:"",part4Date:"",fullDate:"",
     bank:"PUBLIC ISLAMIC BANK BERHAD",acct:"3815990404",signer:""};
   function amounts(V){
     var otr=num(V.price)+num(V.road)+num(V.jpj)+num(V.ins)+num(V.wind)+num(V.proc)+num(V.acc)+num(V.inter);
@@ -708,6 +709,8 @@ input:focus,select:focus{outline:2px solid var(--brand);outline-offset:0}
     }
     var B={b:1},I={i:1},C={al:"c"};
     var consentY,bankY,sigX;
+    var PD=["",V.bookingDate,V.part1Date,V.part2Date,V.part3Date,V.part4Date,V.fullDate];   /* date shown next to each payment line (finance row has none) */
+    function fd(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||"");return m?m[3]+"/"+m[2]+"/"+m[1]:String(s||"");}
     if(!iv){
       /* ---------------- CUSTOMER QUOTATION ---------------- */
       o.push({t:"logo",x:168.4,y:29.5,w:218.7,h:43.1});
@@ -749,6 +752,7 @@ input:focus,select:focus{outline:2px solid var(--brand);outline-offset:0}
       P.forEach(function(p,j){
         var f={al:"r"};if(p[4].b)f.b=1;if(p[4].i)f.i=1;
         T(p[0],p[1],p[2],8.39,N,f);T(":",206,p[3],8.39,.96);T("RM",215.19,ry2[j],8.39,N);M(p[5],327.5,ry2[j],8.39,N);
+        if(j&&PD[j])T(fd(PD[j]),337,ry2[j],7.7,N);
       });
       T("*(  "+(has(V.finYears)?num(V.finYears):" ")+"  YEARS)",328.87,521.46,7.7,N);
       o.push({t:"rect",x:211.9,y:593,w:116.3,h:15.8,s:BLK,th:1.2251});
@@ -807,6 +811,7 @@ input:focus,select:focus{outline:2px solid var(--brand);outline-offset:0}
       P.forEach(function(p,j){
         var f={al:"r"};if(p[4].b)f.b=1;if(p[4].i)f.i=1;
         T(p[0],p[1],p[2],9.21,N,f);T(":",177.9,p[3],9.21,.96);T("RM",188,ry2[j],9.21,N);M(p[5],282,ry2[j],9.21,N);
+        if(j&&PD[j])T(fd(PD[j]),291,ry2[j],8.49,N);
       });
       T("( "+(has(V.finYears)?num(V.finYears):" ")+"    YEARS)",283.4,501.32,8.49,N);
       o.push({t:"rect",x:184.4,y:571.4,w:98.2,h:16.7,s:BLK,th:1.3476});
@@ -934,7 +939,7 @@ input:focus,select:focus{outline:2px solid var(--brand);outline-offset:0}
       F("proc","Processing fee","number")+F("acc","Accessories","number")+F("inter","Interchange","number")+
       '<div class="total"><span>TOTAL OTR</span><span class="v" id="'+p+'Otr"></span></div>');
     html+=card("Payment (RM)",two(F("finance","Finance amount","number"),F("finYears","Years","number"))+
-      F("booking","Booking","number")+F("part1","Part payment","number")+F("part2","2nd-part payment","number")+F("part3","3rd-part payment","number")+F("part4","4th-part payment","number")+F("full","Full payment","number")+
+      two(F("booking","Booking","number"),F("bookingDate","Date","date"))+two(F("part1","Part payment","number"),F("part1Date","Date","date"))+two(F("part2","2nd-part payment","number"),F("part2Date","Date","date"))+two(F("part3","3rd-part payment","number"),F("part3Date","Date","date"))+two(F("part4","4th-part payment","number"),F("part4Date","Date","date"))+two(F("full","Full payment","number"),F("fullDate","Date","date"))+
       '<div class="total"><span>BALANCE PAYMENT</span><span class="v" id="'+p+'Bal"></span></div>'+
       '<div class="hint">Balance = Total OTR − finance − booking − all part payments − full payment.</div>');
     if(iv){
